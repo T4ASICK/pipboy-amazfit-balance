@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06120f">
+<meta name="description" content="Русский циферблат Pip-Boy для Amazfit Balance. Установка по QR через Zepp, 20 анимаций и три настраиваемых показателя.">
+<title>Pip-Boy RU — циферблат для Amazfit Balance</title>
+<link rel="icon" href="media/preview.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--green:#26f89c;--soft:#a6c4b8;--line:#22493b;--bg:#06120f;--mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:radial-gradient(ellipse at 22% 30%,#0b2b20,transparent 46%),var(--bg);color:#e6fff3;font:17px/1.5 system-ui,sans-serif}
+main{width:min(1100px,92%);margin:auto}
+a{color:var(--green);text-underline-offset:.25em}
+a:hover{text-decoration-thickness:2px}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{font:14px/1.5 var(--mono);padding:21px 0}
+header{border-bottom:1px solid var(--line);letter-spacing:.04em}
+header b{color:var(--green)}
+header a,footer a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1fr 1.01fr;align-items:center;gap:6.5%;padding:46px 0 42px}
+h1,h2,.eyebrow,button,.action,summary{font-family:var(--mono)}
+h1{font-size:clamp(44px,6.6vw,78px);line-height:1.04;letter-spacing:-.07em;margin:10px 0 16px}
+h1 span,.eyebrow,strong,summary{color:var(--green)}
+.eyebrow{font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+p{margin:0 0 18px}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.46}
+.device{display:flex;flex-direction:column;align-items:center}
+#face{display:block;width:100%;max-width:436px;height:auto;aspect-ratio:1;border-radius:100%;box-shadow:0 0 0 4px #07100d,0 0 0 6px #265341,0 8px 60px #03100c}
+figure{margin:0}
+figcaption{width:100%;text-align:center;font:14px/1.55 var(--mono);color:var(--soft);margin-top:24px}
+#caption{display:block;color:var(--green);font-weight:bold;font-size:16px}
+#examples{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+button,.action{font-weight:bold;font-size:15px;cursor:pointer;border:1px solid #37705a;background:#0a1c16;color:#dcffef;padding:10px 14px;border-radius:5px}
+button:hover{border-color:var(--green)}
+button[aria-pressed=true],.action{background:var(--green);color:#04160f;border-color:var(--green)}
+.action{display:inline-block;text-decoration:none;text-align:center;padding:12px 18px}
+.action:hover{background:#78ffc1}
+.install{display:grid;grid-template-columns:164px 1fr;gap:24px;margin-top:24px;border-top:1px solid var(--line);padding-top:24px;align-items:center}
+.install img{width:100%;height:auto;display:block;image-rendering:pixelated}
+h2{font-size:22px;margin:0 0 7px;letter-spacing:-.025em}
+.install p,.hint,footer{color:var(--soft)}
+.install p,.hint{font-size:15px;margin-bottom:14px}
+.hint{margin-bottom:0}
+details{border-block:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-size:18px;font-weight:600}
+.guide{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:5%;padding:22px 10px 6px}
+.guide img{width:100%;height:auto}
+.guide p:last-child{margin-bottom:0}
+footer{font-size:13px;flex-wrap:wrap}
+@media(max-width:850px){
+.hero{gap:4%}.install{grid-template-columns:126px 1fr;gap:16px}.action{font-size:14px;padding:10px}
+}
+@media(max-width:710px){
+main{width:min(90%,490px)}header{font-size:12px;padding:14px 0;letter-spacing:0}
+.hero{display:flex;flex-direction:column;gap:0;align-items:stretch;padding:26px 0}
+.info{display:contents}.intro{order:1}.device{order:2}.controls{order:3}.install{order:4}
+#face{width:min(80vw,340px)}figcaption{margin-top:18px}
+h1{font-size:48px}.eyebrow{font-size:12px}.lead{font-size:17px;margin-bottom:27px}
+button{font-size:14px;padding:10px 12px}.install{grid-template-columns:1fr 1.25fr;gap:18px}.install h2{font-size:18px}
+.install p{font-size:14px}.guide{display:block;padding:18px 0 0}.guide img{display:block;width:65%;margin:0 auto 20px}
+summary{font-size:16px}footer{font-size:12px}
+}
+@media(max-width:380px){.install{display:flex;flex-direction:column;text-align:center}.install img{width:180px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>T4ASICK / WATCHFACE</b><a href="https://github.com/T4ASICK/PipBoy-Amazfit-Balance">GitHub ↗</a></header>
+<section class="hero">
+<figure class="device">
+<img id="face" alt="Биозаряд и походка персонажа" src="media/bio.gif" width="480" height="480">
+<figcaption aria-live="polite"><span id="caption">Биозаряд · 92 → 65 → 28 → 12 %</span><span id="note">Следи за верхней шкалой слева</span></figcaption>
+</figure>
+<div class="info">
+<div class="intro">
+<div class="eyebrow">Amazfit Balance · 480 × 480 · v3.3.1</div>
+<h1>Pip-Boy <span>RU</span></h1>
+<p class="lead">Циферблат на русском с 20 анимациями. Выбери показатель и посмотри, как меняется персонаж.</p>
+</div>
+<div class="controls">
+<div id="examples" role="group" aria-label="Примеры анимаций"></div>
+<p class="hint" id="rule">При высоком биозаряде персонаж бодро шагает. Ниже 40% он устаёт, ниже 20% вытирает пот.</p>
+</div>
+<div class="install" id="install">
+<a href="media/zepp-qr.png" aria-label="Увеличить QR для Zepp"><img src="media/zepp-qr.png" width="410" height="410" alt="QR для Zepp"></a>
+<div><h2>Установка через Zepp</h2><p>Открой сканер в режиме разработчика Zepp на телефоне. Отсканируй QR и подтверди установку.</p>
+<a class="action" download href="PipBoy.zpk">Скачать .zpk ↓</a></div>
+</div>
+</div>
+</section>
+<details>
+<summary>Настройка полей, режима «Авто» и случайных сцен</summary>
+<div class="guide">
+<a href="media/editor.png"><img src="media/editor.png" alt="Редактор циферблата" width="480" height="480"></a>
+<div>
+<p>Удерживай циферблат и нажми на карандаш. В строках <strong>01–03</strong> выбери показатели слева. Доступность BioCharge и других данных зависит от прошивки.</p>
+<p>В строке <strong>А</strong> свайпом выбери источник анимации. Он работает независимо от полей. В режиме «Авто» приоритет такой — низкий заряд часов, высокий пульс, сон, цель шагов, усталость, стресс, высокий биозаряд. Если ничего не подошло, персонаж просто идёт.</p>
+<p>В строке <strong>%</strong> выбери вероятность случайной сцены при пробуждении экрана. По умолчанию включены «Авто» и 10%. В режиме «Демо» все сцены идут по очереди.</p>
+<p><a href="https://github.com/T4ASICK/PipBoy-Amazfit-Balance#как-меняется-персонаж">Все режимы и пороги ↗</a></p>
+</div></div>
+</details>
+<footer><span>Неофициальная модификация PipBoy Green Balance</span><span>В GIF использованы демонстрационные данные</span></footer>
+</main>
+<script>
+const modes=[
+ ['bio','Биозаряд','92 → 65 → 28 → 12 %','Следи за верхней шкалой слева',document.querySelector('#rule').textContent],
+ ['pulse','Пульс','72 → 112 → 145 → 172 уд/мин','Следи за средней шкалой слева','От 100 уд/мин начинается трусца, от 130 — бег, выше 160 — спринт с надписью «Перегрев».'],
+ ['stress','Стресс','18 → 42 → 88','Следи за нижней шкалой слева','До 25 баллов персонаж насвистывает. От 26 до 79 он просто идёт, а от 80 хватается за голову.'],
+ ['steps','Шаги','6 472 → 8 026','Под персонажем · цель 8 000 шагов','Как только дневная цель достигнута, персонаж поднимает руки. На часах используется твоя цель шагов.'],
+ ['battery','Батарея','75 → 12 → 3 %','Заряд часов внизу слева','При заряде от 5 до 14% персонаж тащит батарейку, а когда остаётся меньше 5%, ложится без сил.'],
+ ['night','Ночь','22:42 → 23:42','Время справа · пульс 58 уд/мин','С 23:00 до 05:59 персонаж засыпает при пульсе ниже 85, если за последние три минуты циферблат не заметил новых шагов.'],
+ ['random','Случайные','7 сцен','Выбор не зависит от показателей','Здесь показаны все семь сцен подряд. На часах при пробуждении может проиграться одна из них, затем вернётся выбранный режим.']
+]
+const $=id=>document.getElementById(id)
+for(const [id,title,values,note,rule] of modes){
+ const b=document.createElement('button')
+ b.type='button';b.textContent=title;b.setAttribute('aria-pressed',String(id==='bio'))
+ b.onclick=()=>{
+  for(const other of $('examples').children)other.setAttribute('aria-pressed',String(b===other))
+  $('face').src='media/'+id+'.gif';$('face').alt=title+' — '+values
+  $('caption').textContent=title+' · '+values;$('note').textContent=note;$('rule').textContent=rule
+ }
+ $('examples').append(b)
+}
+</script>
+</body>
+</html>
