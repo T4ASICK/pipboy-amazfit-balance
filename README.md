@@ -2,7 +2,7 @@
 
 Я русифицировал циферблат Pip-Boy для **Amazfit Balance (480 × 480)** и добавил три настраиваемых поля и 20 анимаций. Теперь по походке персонажа видно, сколько осталось энергии, а во время тренировки он ускоряется вместе с пульсом.
 
-**[Установить через Zepp](https://t4asick.github.io/PipBoy-Amazfit-Balance/)** · [Скачать ZPK · 3.3.1](https://t4asick.github.io/PipBoy-Amazfit-Balance/PipBoy.zpk) · [Открыть QR](media/zepp-qr.png)
+**[Установить через Zepp](https://t4asick.github.io/pipboy-amazfit-balance/)** · [Скачать ZPK · 3.3.1](https://t4asick.github.io/pipboy-amazfit-balance/PipBoy.zpk) · [Открыть QR](media/zepp-qr.png)
 
 ## Как меняется персонаж
 
